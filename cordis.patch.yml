@@ -1,0 +1,5 @@
+- insert:
+    - id: local-diagnostics
+      name: 'dsh-local-diagnostics'
+      config:
+        maxDistinctValues: 128
