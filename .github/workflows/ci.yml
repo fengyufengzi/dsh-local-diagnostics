@@ -14,13 +14,11 @@ jobs:
       matrix:
         node-version: [22.19.0, 26]
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/setup@v2
         with:
-          version: 11.7.0
-      - uses: actions/setup-node@v4
-        with:
-          node-version: ${{ matrix.node-version }}
-          cache: pnpm
+          runtime: node@${{ matrix.node-version }}
+          cache: true
+          install: false
       - run: pnpm install --frozen-lockfile
       - run: pnpm run check
