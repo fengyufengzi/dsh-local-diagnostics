@@ -2,6 +2,14 @@
   "name": "dsh-local-diagnostics",
   "version": "0.1.0",
   "description": "Privacy-first in-memory diagnostics for DeepSeek Harness",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fengyufengzi/dsh-local-diagnostics.git"
+  },
+  "homepage": "https://github.com/fengyufengzi/dsh-local-diagnostics#readme",
+  "bugs": {
+    "url": "https://github.com/fengyufengzi/dsh-local-diagnostics/issues"
+  },
   "keywords": [
     "deepseek",
     "deepseek-harness",
@@ -28,6 +36,8 @@
     "lib/index.d.ts",
     "lib/index.d.ts.map",
     "cordis.patch.yml",
+    "docs/privacy.md",
+    "CHANGELOG.md",
     "README.md",
     "LICENSE"
   ],
@@ -44,7 +54,8 @@
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
-    "check": "pnpm run typecheck && pnpm run test && pnpm run build",
+    "test:package": "node tests/packed-consumer.mjs",
+    "check": "pnpm run typecheck && pnpm run test && pnpm run build && pnpm run test:package",
     "prepare": "pnpm run build",
     "prepack": "pnpm run check"
   },
