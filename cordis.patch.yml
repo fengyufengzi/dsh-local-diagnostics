@@ -3,3 +3,9 @@
       name: 'dsh-local-diagnostics'
       config:
         maxDistinctValues: 128
+        histogramBucketsMs: [10, 50, 100, 500, 1000, 5000]
+        slowThresholdMs: 1000
+        warningFailureRate: 0.1
+        criticalFailureRate: 0.3
+        warningSlowCallRate: 0.1
+        criticalSlowCallRate: 0.3
