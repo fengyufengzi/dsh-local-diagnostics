@@ -11,9 +11,6 @@ const packDirectory = join(temporaryRoot, 'pack')
 const consumerDirectory = join(temporaryRoot, 'consumer')
 const dshHome = join(temporaryRoot, 'dsh-home')
 const dshVersion = process.env.DSH_VERSION ?? '0.1.0-rc.7'
-const pnpmExecPath = process.env.npm_execpath
-
-assert.ok(pnpmExecPath, 'npm_execpath must identify the pnpm launcher')
 
 function run(command, args, cwd, options = {}) {
   return execFileSync(command, args, {
@@ -47,7 +44,7 @@ try {
     },
   }, null, 2)}\n`)
 
-  run(process.execPath, [pnpmExecPath, 'install', '--ignore-scripts'], consumerDirectory)
+  run('pnpm', ['install', '--ignore-scripts'], consumerDirectory)
 
   const executableDirectory = join(consumerDirectory, 'node_modules', '.bin')
   const env = {
