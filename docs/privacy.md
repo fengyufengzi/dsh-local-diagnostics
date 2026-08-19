@@ -6,6 +6,8 @@
 - Session event type;
 - Agent error class name.
 
+Dispatch durations are immediately folded into counts, totals, maxima, fixed histogram buckets, slow-call counts, and current or peak concurrency. The plugin does not retain an ordered call history or individual duration samples. Health status and approximate percentiles are derived only from those aggregates.
+
 It does not retain or serialize:
 
 - tool arguments;
@@ -19,9 +21,13 @@ All state is process-local and in memory. Per-session aggregates are keyed by th
 
 The configured `maxDistinctValues` bounds exact names in each cardinality map. Additional values are grouped under `<other>`. The overflow bucket is in addition to the configured number of exact names.
 
+The configured latency buckets have fixed length for the lifetime of the plugin. Observation windows use monotonic elapsed time and do not expose wall-clock timestamps.
+
 ## Timing semantics
 
 `totalDispatchMs` measures the portion of a call observed inside this plugin's `tools/execute` waterfall wrapper. It includes downstream wrappers and the tool body, but not pre-execute approval or post-execute rendering. Calls rejected before dispatch have no duration and still appear in final success/failure counts through `tools/result`.
+
+Histogram entries are cumulative counts whose `leMs` field is the configured upper bound. Calls above the highest bound are counted separately. Approximate p50 and p95 use the first bucket containing the requested rank; a rank above the highest bucket uses the observed maximum duration.
 
 ## Report scope
 

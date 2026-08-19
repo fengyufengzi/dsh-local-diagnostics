@@ -12,7 +12,13 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [22.19.0, 26]
+        include:
+          - node-version: 22.19.0
+            dsh-version: 0.1.0-rc.6
+          - node-version: 22.19.0
+            dsh-version: 0.1.0-rc.7
+          - node-version: 26
+            dsh-version: 0.1.0-rc.7
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/setup@v2
@@ -22,3 +28,5 @@ jobs:
           install: false
       - run: pnpm install --frozen-lockfile
       - run: pnpm run check
+        env:
+          DSH_VERSION: ${{ matrix.dsh-version }}

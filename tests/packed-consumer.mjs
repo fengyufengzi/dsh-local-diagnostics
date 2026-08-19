@@ -15,6 +15,7 @@ const expectedFiles = [
   'LICENSE',
   'README.md',
   'cordis.patch.yml',
+  'docs/acceptance-test.md',
   'docs/privacy.md',
   'lib/index.d.ts',
   'lib/index.d.ts.map',
@@ -55,9 +56,19 @@ try {
     type: 'module',
     dependencies: {
       '@deepseek-ai/cordis': '4.0.1',
+      '@deepseek-ai/dsh-agent': '0.1.0-rc.6',
+      '@deepseek-ai/dsh-attachment': '0.1.0-rc.6',
+      '@deepseek-ai/dsh-brand': '0.1.0-rc.6',
+      '@deepseek-ai/dsh-code-runtime': '0.1.0-rc.6',
+      '@deepseek-ai/dsh-invariants': '0.1.0-rc.6',
       '@deepseek-ai/dsh-llm': '0.1.0-rc.6',
+      '@deepseek-ai/dsh-scope': '0.1.0-rc.6',
+      '@deepseek-ai/dsh-session': '0.1.0-rc.6',
       '@deepseek-ai/dsh-system-prompt': '0.1.0-rc.6',
+      '@deepseek-ai/dsh-timeout': '0.1.0-rc.6',
       '@deepseek-ai/dsh-tools': '0.1.0-rc.6',
+      '@deepseek-ai/dsh-typert-protocol': '0.1.0-rc.6',
+      '@deepseek-ai/dsh-user-approval': '0.1.0-rc.6',
       'dsh-local-diagnostics': `file:${tarball}`,
     },
   }, null, 2)}\n`)
@@ -86,8 +97,9 @@ try {
     arguments: {},
   })
   assert.equal(result.isError, false)
-  assert.equal(result.value.version, 1)
+  assert.equal(result.value.version, 2)
   assert.equal(result.value.scope, 'process')
+  assert.equal(result.value.health.status, 'healthy')
   assert.equal(result.value.privacy.persistsToDisk, false)
 
   await plugin.dispose()
@@ -97,7 +109,13 @@ try {
 }
 `)
 
-  run('npm', ['install', '--ignore-scripts', '--no-audit', '--no-fund'], consumerDirectory)
+  run('npm', [
+    'install',
+    '--ignore-scripts',
+    '--legacy-peer-deps',
+    '--no-audit',
+    '--no-fund',
+  ], consumerDirectory)
   run(process.execPath, ['verify.mjs'], consumerDirectory)
   console.log('packed consumer test passed')
 } finally {
